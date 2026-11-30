@@ -93,13 +93,12 @@ h1 span { display: block; color: #718fa9; }
 .project-card h3 span { color: #728294; font-weight: 400; }
 .github-profile-link { justify-self: start; }
 .game-main { min-height: calc(100vh - 156px); display: flex; }
-.game-section { width: 100%; min-height: 590px; padding: 76px 12.2%; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 8%; overflow: hidden; background: #edf2f3; }
+.game-section { width: 100%; min-height: 580px; padding: 88px 12.2% 73px; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 8%; overflow: hidden; background: #edf2f3; }
 .game-copy { position: relative; z-index: 1; }
-.game-copy h1 { margin-top: 34px; font-size: clamp(48px, 6vw, 72px); }
+.game-copy h1 { margin-top: 34px; font-size: clamp(48px, 6vw, 76px); }
 .game-copy h1 span { color: #718fa9; }
-.game-description { max-width: 390px; margin: 27px 0 0; color: var(--ink-soft); font-size: 14px; line-height: 1.8; }
 .game-status { display: inline-flex; align-items: center; gap: 9px; margin: 23px 0 0; padding: 9px 13px; border: 1px solid #cdd7dc; border-radius: 99px; color: #5e6d7e; font-size: 11px; }
-.game-art { position: relative; min-height: 370px; display: grid; place-items: center; }
+.game-art { position: relative; min-height: 360px; display: grid; place-items: center; }
 .game-art-glow { position: absolute; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle, #dce8ed 0%, rgba(220,232,237,.68) 45%, rgba(237,242,243,0) 73%); }
 .game-board { position: relative; width: 250px; height: 250px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; transform: rotate(-8deg); }
 .game-board::before { content: ''; position: absolute; inset: -15px; border: 1px solid rgba(73,108,137,.25); border-radius: 50%; }
@@ -143,10 +142,9 @@ h1 span { display: block; color: #718fa9; }
   .about-section { padding: 51px 8% 60px; }
   .projects-section { padding: 51px 8% 60px; }
   .game-main { min-height: calc(100vh - 160px); }
-  .game-section { min-height: auto; padding: 56px 8% 44px; grid-template-columns: 1fr; gap: 10px; }
-  .game-copy h1 { margin-top: 26px; font-size: clamp(46px, 12vw, 66px); }
-  .game-description { margin-top: 20px; }
-  .game-art { min-height: 285px; }
+  .game-section { min-height: auto; padding: 66px 8% 64px; grid-template-columns: 1fr; gap: 10px; }
+  .game-copy h1 { margin-top: 26px; font-size: clamp(49px, 12vw, 70px); }
+  .game-art { min-height: 290px; }
   .game-art-glow { width: 270px; height: 270px; }
   .game-board { width: 205px; height: 205px; gap: 10px; }
   .game-board-center { width: 64px; height: 64px; font-size: 35px; }
