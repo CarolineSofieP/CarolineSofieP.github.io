@@ -7,6 +7,7 @@
     <meta name="theme-color" content="#f7f5ef">
     <title>Game | Caroline Sofie Paschke</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="breakout.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -25,23 +26,40 @@
     </header>
 
     <main class="game-main">
-      <section class="game-section" aria-labelledby="game-title">
-        <div class="game-copy">
-          <div class="section-kicker"><span>03</span><span class="kicker-rule"></span><span>GAME</span></div>
-          <h1 id="game-title">The JavaScript<br><span>Game.</span></h1>
-          <p class="game-status"><span class="status-dot" aria-hidden="true"></span> Coming soon</p>
+      <section class="breakout-section" aria-labelledby="game-title">
+        <div class="breakout-heading">
+          <div>
+            <div class="section-kicker"><span>03</span><span class="kicker-rule"></span><span>GAME</span></div>
+            <h1 id="game-title">Break<span>out.</span></h1>
+          </div>
           <a class="discover-link" href="index.html#projects">Back to Projects <span aria-hidden="true">&#8594;</span></a>
         </div>
-        <div class="game-art" aria-hidden="true">
-          <div class="game-art-glow"></div>
-          <div class="game-board">
-            <span class="game-board-mark mark-one"></span>
-            <span class="game-board-mark mark-two"></span>
-            <span class="game-board-mark mark-three"></span>
-            <span class="game-board-mark mark-four"></span>
-            <span class="game-board-center">?</span>
+
+        <div class="scoreboard" aria-label="Game scoreboard">
+          <div class="score-item"><span class="score-label">Score</span><strong id="current-score" aria-live="polite">0</strong></div>
+          <div class="score-item"><span class="score-label">Personal Best</span><strong id="personal-best">0</strong></div>
+          <div class="score-item overall-score-item" aria-label="Overall high score, shared across all website visitors"><span class="score-label">Overall Best</span><strong id="overall-best" title="A shared record will appear when the website has a score service configured.">&#8212;</strong><span class="score-note" id="overall-note">Site record unavailable</span></div>
+          <div class="lives-item"><span class="score-label">Lives</span><div class="lives" id="lives" aria-label="3 lives remaining"></div></div>
+        </div>
+
+        <div class="breakout-shell">
+          <canvas id="breakout-canvas" width="800" height="500" aria-label="Breakout game. Move the paddle with your mouse, touch, or the left and right arrow keys."></canvas>
+          <div class="game-overlay" id="game-overlay">
+            <div class="overlay-card">
+              <span class="overlay-kicker" id="overlay-kicker">READY WHEN YOU ARE</span>
+              <h2 id="overlay-title">Breakout</h2>
+              <p id="overlay-copy">Clear the bricks and keep the ball in play.</p>
+              <button class="play-button" id="play-button" type="button">Start Game</button>
+            </div>
           </div>
-          <span class="game-art-label">A NEW PROJECT<br>IN PROGRESS</span>
+        </div>
+        <div class="game-controls">
+          <span class="control-hint desktop-hint">Move with <kbd>&larr;</kbd> <kbd>&rarr;</kbd> or your mouse</span>
+          <span class="control-hint mobile-hint">Drag the paddle or use the buttons</span>
+          <div class="touch-controls" aria-label="Paddle controls">
+            <button class="move-button" id="move-left" type="button" aria-label="Move paddle left">&#8592;</button>
+            <button class="move-button" id="move-right" type="button" aria-label="Move paddle right">&#8594;</button>
+          </div>
         </div>
       </section>
     </main>
