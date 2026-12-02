@@ -18,14 +18,14 @@
   canvas.width = WIDTH * pixelRatio;
   canvas.height = HEIGHT * pixelRatio;
   context.scale(pixelRatio, pixelRatio);
-  const COLORS = ['#294969', '#405c6c', '#465d57', '#665943'];
+  const COLORS = ['#8eabc4', '#8fa6aa', '#a4b4a1', '#c2ad91'];
   const painting = new Image();
   const backgroundCanvas = document.createElement('canvas');
   backgroundCanvas.width = WIDTH;
   backgroundCanvas.height = HEIGHT;
   const backgroundContext = backgroundCanvas.getContext('2d');
-  let cachedClearedBrickCount = -1;
-  painting.onload = () => { cachedClearedBrickCount = -1; };
+  let cachedBackgroundKey = '';
+  painting.onload = () => { cachedBackgroundKey = ''; };
   painting.src = 'https://api.nga.gov/iiif/391cb2aa-b6d1-4417-979c-9e29337ce027/full/full/0/default.jpg?attachment_filename=first_snow_at_veneux-nadon_1983.98.1.jpg';
   const PERSONAL_KEY = 'caroline-breakout-personal-best';
   const paddle = { width: 112, height: 12, x: (WIDTH - 112) / 2, y: HEIGHT - 42, speed: 8 };
@@ -61,7 +61,7 @@
         });
       }
     }
-    cachedClearedBrickCount = -1;
+    cachedBackgroundKey = '';
   }
 
   function paintLives() {
@@ -120,7 +120,11 @@
 
   function drawBackground() {
     const clearedBrickCount = bricks.reduce((cleared, brick) => cleared + (brick.active ? 0 : 1), 0);
-    if (clearedBrickCount !== cachedClearedBrickCount) {
+    const clearedRatio = bricks.length ? clearedBrickCount / bricks.length : 0;
+    const displayScale = canvas.getBoundingClientRect().width / WIDTH || 1;
+    const blur = (8 / displayScale) * (1 - clearedRatio);
+    const backgroundKey = `${clearedBrickCount}:${blur.toFixed(2)}`;
+    if (backgroundKey !== cachedBackgroundKey) {
       backgroundContext.clearRect(0, 0, WIDTH, HEIGHT);
       backgroundContext.fillStyle = '#142b49';
       backgroundContext.fillRect(0, 0, WIDTH, HEIGHT);
@@ -128,15 +132,13 @@
         const scale = Math.max(WIDTH / painting.naturalWidth, HEIGHT / painting.naturalHeight);
         const imageWidth = painting.naturalWidth * scale;
         const imageHeight = painting.naturalHeight * scale;
-        const clearedRatio = bricks.length ? clearedBrickCount / bricks.length : 0;
-        const blur = 8 * (1 - clearedRatio);
         backgroundContext.filter = `blur(${blur.toFixed(2)}px)`;
         backgroundContext.drawImage(painting, (WIDTH - imageWidth) / 2, (HEIGHT - imageHeight) / 2, imageWidth, imageHeight);
         backgroundContext.filter = 'none';
       }
       backgroundContext.fillStyle = 'rgba(20, 43, 73, .18)';
       backgroundContext.fillRect(0, 0, WIDTH, HEIGHT);
-      cachedClearedBrickCount = clearedBrickCount;
+      cachedBackgroundKey = backgroundKey;
     }
     context.drawImage(backgroundCanvas, 0, 0, WIDTH, HEIGHT);
   }
@@ -149,23 +151,49 @@
       context.beginPath();
       context.roundRect(brick.x, brick.y, brick.width, brick.height, 2);
       context.fill();
-      context.strokeStyle = 'rgba(252,251,247,.78)';
-      context.lineWidth = 1.25;
+      context.strokeStyle = 'rgba(20,43,73,.48)';
+      context.lineWidth = 1.5;
       context.stroke();
     });
-    context.shadowBlur = 18;
-    context.shadowColor = '#779bb7';
-    context.fillStyle = '#779bb7';
+    context.shadowBlur = 8;
+    context.shadowColor = '#dce8ed';
+    context.fillStyle = '#142b49';
     context.beginPath();
     context.roundRect(paddle.x, paddle.y, paddle.width, paddle.height, 7);
     context.fill();
-    context.shadowBlur = 18;
-    context.shadowColor = '#fcfbf7';
-    context.fillStyle = '#fcfbf7';
-    context.beginPath();
-    context.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
-    context.fill();
+    context.strokeStyle = '#dce8ed';
+    context.lineWidth = 1.5;
+    context.stroke();
+    context.shadowBlur = 5;
+    context.shadowColor = '#142b49';
+    drawSnowflake(ball.x, ball.y, ball.radius + 2);
     context.shadowBlur = 0;
+  }
+
+  function drawSnowflake(x, y, radius) {
+    context.save();
+    context.translate(x, y);
+    context.strokeStyle = '#fcfbf7';
+    context.lineWidth = 2.1;
+    context.lineCap = 'round';
+    context.lineJoin = 'round';
+    for (let arm = 0; arm < 6; arm += 1) {
+      const angle = arm * Math.PI / 3;
+      const endX = Math.cos(angle) * radius;
+      const endY = Math.sin(angle) * radius;
+      const branchX = Math.cos(angle) * radius * .58;
+      const branchY = Math.sin(angle) * radius * .58;
+      context.beginPath();
+      context.moveTo(0, 0);
+      context.lineTo(endX, endY);
+      for (const side of [-1, 1]) {
+        const branchAngle = angle + side * .78;
+        context.moveTo(branchX, branchY);
+        context.lineTo(branchX - Math.cos(branchAngle) * radius * .3, branchY - Math.sin(branchAngle) * radius * .3);
+      }
+      context.stroke();
+    }
+    context.restore();
   }
 
   function movePaddleTo(clientX) {
