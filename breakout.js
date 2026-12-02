@@ -14,6 +14,7 @@
 
   const WIDTH = 1000;
   const HEIGHT = 625;
+  const INITIAL_BLUR_PX = 12;
   const pixelRatio = Math.min(window.devicePixelRatio || 1, 2.5);
   canvas.width = WIDTH * pixelRatio;
   canvas.height = HEIGHT * pixelRatio;
@@ -29,14 +30,13 @@
   let cachedBackgroundKey = '';
   painting.onload = () => { cachedBackgroundKey = ''; };
   painting.src = 'https://api.nga.gov/iiif/391cb2aa-b6d1-4417-979c-9e29337ce027/full/full/0/default.jpg?attachment_filename=first_snow_at_veneux-nadon_1983.98.1.jpg';
-  const PERSONAL_KEY = 'caroline-breakout-personal-best';
   const paddle = { width: 112, height: 12, x: (WIDTH - 112) / 2, y: HEIGHT - 42, speed: 8 };
   const ball = { x: WIDTH / 2, y: HEIGHT - 65, radius: 8, vx: 4, vy: -4 };
   const keys = { left: false, right: false };
   let bricks = [];
   let score = 0;
   let lives = 3;
-  let personalBest = Number(localStorage.getItem(PERSONAL_KEY)) || 0;
+  let personalBest = 0;
   let state = 'ready';
   let lastFrame = 0;
 
@@ -58,6 +58,7 @@
           y: 56 + row * (brickHeight + gap),
           width: brickWidth,
           height: brickHeight,
+          points: (rows - row) * 10,
           color: COLORS[row % COLORS.length],
           active: true,
         });
@@ -87,7 +88,6 @@
     if (score > personalBest) {
       personalBest = score;
       bestNode.textContent = personalBest;
-      localStorage.setItem(PERSONAL_KEY, String(personalBest));
     }
   }
 
@@ -124,7 +124,7 @@
     const clearedBrickCount = bricks.reduce((cleared, brick) => cleared + (brick.active ? 0 : 1), 0);
     const clearedRatio = bricks.length ? clearedBrickCount / bricks.length : 0;
     const displayScale = canvas.getBoundingClientRect().width / WIDTH || 1;
-    const blur = (8 / displayScale) * (1 - clearedRatio);
+    const blur = (INITIAL_BLUR_PX / displayScale) * (1 - clearedRatio);
     const backgroundKey = `${clearedBrickCount}:${blur.toFixed(2)}`;
     if (backgroundKey !== cachedBackgroundKey) {
       backgroundContext.clearRect(0, 0, WIDTH, HEIGHT);
@@ -227,7 +227,7 @@
       if (ball.x + ball.radius > brick.x && ball.x - ball.radius < brick.x + brick.width && ball.y + ball.radius > brick.y && ball.y - ball.radius < brick.y + brick.height) {
         brick.active = false;
         ball.vy *= -1;
-        updateScore(10);
+        updateScore(brick.points);
         break;
       }
     }
