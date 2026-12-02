@@ -160,7 +160,7 @@
     context.stroke();
     context.shadowBlur = 5;
     context.shadowColor = '#142b49';
-    drawSnowflake(ball.x, ball.y, ball.radius + 2);
+    drawSnowflake(ball.x, ball.y, ball.radius + 5);
     context.shadowBlur = 0;
   }
 
@@ -168,25 +168,29 @@
     context.save();
     context.translate(x, y);
     context.strokeStyle = SNOWFLAKE_COLOR;
-    context.lineWidth = 2.1;
+    context.lineWidth = 2.6;
     context.lineCap = 'round';
     context.lineJoin = 'round';
     for (let arm = 0; arm < 6; arm += 1) {
       const angle = arm * Math.PI / 3;
       const endX = Math.cos(angle) * radius;
       const endY = Math.sin(angle) * radius;
-      const branchX = Math.cos(angle) * radius * .58;
-      const branchY = Math.sin(angle) * radius * .58;
+      const branchX = Math.cos(angle) * radius * .55;
+      const branchY = Math.sin(angle) * radius * .55;
       context.beginPath();
       context.moveTo(0, 0);
       context.lineTo(endX, endY);
       for (const side of [-1, 1]) {
-        const branchAngle = angle + side * .78;
+        const branchAngle = angle + side * .82;
         context.moveTo(branchX, branchY);
-        context.lineTo(branchX - Math.cos(branchAngle) * radius * .3, branchY - Math.sin(branchAngle) * radius * .3);
+        context.lineTo(branchX - Math.cos(branchAngle) * radius * .38, branchY - Math.sin(branchAngle) * radius * .38);
       }
       context.stroke();
     }
+    context.fillStyle = SNOWFLAKE_COLOR;
+    context.beginPath();
+    context.arc(0, 0, 1.8, 0, Math.PI * 2);
+    context.fill();
     context.restore();
   }
 
