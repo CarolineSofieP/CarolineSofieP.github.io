@@ -180,6 +180,12 @@ h1 span { display: block; color: #718fa9; }
   .score-item, .lives-item { min-height: 61px; padding: 10px 12px; }
   .score-item strong { font-size: 19px; }
   .breakout-shell { border-radius: 6px; }
+  .game-overlay { padding: 10px; }
+  .overlay-card { width: min(100%, 280px); padding: 14px 18px 15px; }
+  .overlay-kicker { font-size: 7px; }
+  .overlay-card h2 { margin: 6px 0 4px; font-size: 23px; }
+  .overlay-card p { font-size: 10px; line-height: 1.4; }
+  .play-button { margin-top: 11px; padding: 9px 16px; font-size: 10px; }
   .game-controls { min-height: 56px; gap: 10px; }
   .desktop-hint { display: none; }
   .mobile-hint, .touch-controls { display: flex; }
