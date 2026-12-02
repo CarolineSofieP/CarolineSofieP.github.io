@@ -169,7 +169,7 @@
     context.translate(x, y);
     context.strokeStyle = SNOWFLAKE_COLOR;
     context.lineWidth = 2.8;
-    context.lineCap = 'round';
+    context.lineCap = 'square';
     context.lineJoin = 'round';
     for (let arm = 0; arm < 6; arm += 1) {
       const angle = arm * Math.PI / 3;
@@ -178,7 +178,7 @@
       context.beginPath();
       context.moveTo(0, 0);
       context.lineTo(endX, endY);
-      for (const [anchor, length, flare] of [[.48, .34, .78], [.76, .21, 1.02]]) {
+      for (const [anchor, length, flare] of [[.42, .3, .76], [.64, .23, .82], [.84, .16, .92]]) {
         const branchX = Math.cos(angle) * radius * anchor;
         const branchY = Math.sin(angle) * radius * anchor;
         for (const side of [-1, 1]) {
