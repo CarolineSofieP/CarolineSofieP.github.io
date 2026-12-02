@@ -14,7 +14,9 @@
 
   const WIDTH = canvas.width;
   const HEIGHT = canvas.height;
-  const COLORS = ['#fcfbf7', '#f7f5ef', '#dce8ed', '#142b49'];
+  const COLORS = ['#294969', '#3e607c', '#547c98', '#142b49'];
+  const painting = new Image();
+  painting.src = 'https://api.nga.gov/iiif/a7858589-5528-4273-bb1a-638c6a3caca7/full/!800,800/0/default.jpg';
   const PERSONAL_KEY = 'caroline-breakout-personal-best';
   const paddle = { width: 112, height: 12, x: (WIDTH - 112) / 2, y: HEIGHT - 42, speed: 8 };
   const ball = { x: WIDTH / 2, y: HEIGHT - 65, radius: 8, vx: 4, vy: -4 };
@@ -31,7 +33,7 @@
 
   function makeBricks() {
     const columns = 10;
-    const rows = 5;
+    const rows = 4;
     const gap = 8;
     const side = 30;
     const brickWidth = (WIDTH - side * 2 - gap * (columns - 1)) / columns;
@@ -109,14 +111,14 @@
     context.clearRect(0, 0, WIDTH, HEIGHT);
     context.fillStyle = '#142b49';
     context.fillRect(0, 0, WIDTH, HEIGHT);
-    context.strokeStyle = 'rgba(220, 232, 237, .08)';
-    context.lineWidth = 1;
-    for (let x = 0; x <= WIDTH; x += 40) {
-      context.beginPath(); context.moveTo(x, 0); context.lineTo(x, HEIGHT); context.stroke();
+    if (painting.complete && painting.naturalWidth > 0) {
+      const scale = Math.max(WIDTH / painting.naturalWidth, HEIGHT / painting.naturalHeight);
+      const imageWidth = painting.naturalWidth * scale;
+      const imageHeight = painting.naturalHeight * scale;
+      context.drawImage(painting, (WIDTH - imageWidth) / 2, (HEIGHT - imageHeight) / 2, imageWidth, imageHeight);
     }
-    for (let y = 0; y <= HEIGHT; y += 40) {
-      context.beginPath(); context.moveTo(0, y); context.lineTo(WIDTH, y); context.stroke();
-    }
+    context.fillStyle = 'rgba(20, 43, 73, .22)';
+    context.fillRect(0, 0, WIDTH, HEIGHT);
   }
 
   function draw() {

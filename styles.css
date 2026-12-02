@@ -125,6 +125,9 @@ h1 span { display: block; color: #718fa9; }
 .breakout-shell { position: relative; width: 100%; overflow: hidden; border: 1px solid rgba(20,43,73,.18); border-radius: 8px; background: var(--navy); box-shadow: 0 18px 40px rgba(20,43,73,.12); }
 #breakout-canvas { display: block; width: 100%; height: auto; touch-action: none; outline: none; }
 #breakout-canvas:focus-visible { outline: 3px solid #779bb7; outline-offset: -4px; }
+.game-credit { margin: 11px 1px 2px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px 12px; color: #718093; font-size: 9px; line-height: 1.5; }
+.game-credit a { color: var(--navy); text-decoration-color: #9eb3c2; text-underline-offset: 2px; }
+.game-credit span { color: #82909c; }
 .game-overlay { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(20,43,73,.62); transition: opacity .2s ease, visibility .2s ease; }
 .game-overlay.is-hidden { visibility: hidden; opacity: 0; pointer-events: none; }
 .overlay-card { width: min(100%, 340px); padding: 27px 30px 30px; border: 1px solid rgba(255,255,255,.48); border-radius: 7px; background: rgba(252,251,247,.97); text-align: center; box-shadow: 0 18px 50px rgba(10,25,43,.25); }
@@ -187,6 +190,7 @@ h1 span { display: block; color: #718fa9; }
   .overlay-card p { font-size: 10px; line-height: 1.4; }
   .play-button { margin-top: 11px; padding: 9px 16px; font-size: 10px; }
   .game-controls { min-height: 56px; gap: 10px; }
+  .game-credit { margin-top: 9px; font-size: 8px; }
   .desktop-hint { display: none; }
   .mobile-hint, .touch-controls { display: flex; }
   .mobile-hint { font-size: 9px; }
