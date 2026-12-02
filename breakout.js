@@ -19,6 +19,8 @@
   canvas.height = HEIGHT * pixelRatio;
   context.scale(pixelRatio, pixelRatio);
   const COLORS = ['#8eabc4', '#8fa6aa', '#a4b4a1', '#c2ad91'];
+  const PADDLE_COLOR = '#142b49';
+  const SNOWFLAKE_COLOR = '#fcfbf7';
   const painting = new Image();
   const backgroundCanvas = document.createElement('canvas');
   backgroundCanvas.width = WIDTH;
@@ -157,7 +159,7 @@
     });
     context.shadowBlur = 8;
     context.shadowColor = '#dce8ed';
-    context.fillStyle = '#142b49';
+    context.fillStyle = PADDLE_COLOR;
     context.beginPath();
     context.roundRect(paddle.x, paddle.y, paddle.width, paddle.height, 7);
     context.fill();
@@ -173,7 +175,7 @@
   function drawSnowflake(x, y, radius) {
     context.save();
     context.translate(x, y);
-    context.strokeStyle = '#fcfbf7';
+    context.strokeStyle = SNOWFLAKE_COLOR;
     context.lineWidth = 2.1;
     context.lineCap = 'round';
     context.lineJoin = 'round';
