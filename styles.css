@@ -66,6 +66,10 @@ h1 span { display: block; color: #718fa9; }
 .spark-one { top: 64px; left: 27%; }
 .spark-two { top: 107px; right: 12%; width: 7px; height: 7px; background: #bacdd5; }
 .spark-three { right: 21%; bottom: 35px; width: 6px; height: 6px; background: var(--navy); }
+.hero-snowflake { position: absolute; z-index: 1; color: #779bb7; font-family: var(--sans); line-height: 1; text-shadow: 0 3px 12px rgba(73,108,137,.22); opacity: .84; }
+.snowflake-one { top: 36px; left: 16%; font-size: 23px; }
+.snowflake-two { top: 82px; right: 22%; font-size: 15px; color: #9eb3c2; }
+.snowflake-three { bottom: 48px; left: 22%; font-size: 18px; color: #66859e; }
 .hero-bottom { position: absolute; right: 12.2%; bottom: 34px; left: 12.2%; display: flex; align-items: center; gap: 15px; color: #8895a0; font-size: 7px; font-weight: 600; }
 .bottom-rule { width: 45px; height: 1px; background: #c4cecf; }
 .about-section { padding: 66px 12.2% 82px; background: var(--paper); border-top: 1px solid rgba(20, 43, 73, .07); }
@@ -165,6 +169,9 @@ h1 span { display: block; color: #718fa9; }
   .course-heading { margin-top: 26px; }
   .course-heading h2 { font-size: 18px; }
   .hero-art { height: 290px; width: min(100%, 350px); justify-self: center; margin: 15px auto 0; }
+  .snowflake-one { top: 32px; left: 16%; font-size: 20px; }
+  .snowflake-two { top: 70px; right: 20%; font-size: 14px; }
+  .snowflake-three { bottom: 37px; left: 21%; font-size: 16px; }
   .art-glow { width: 225px; height: 225px; }
   .orbit-one { width: 165px; height: 165px; }
   .orbit-two { width: 225px; height: 225px; }

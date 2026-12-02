@@ -14,7 +14,6 @@
 
   const WIDTH = 1000;
   const HEIGHT = 625;
-  const INITIAL_BLUR_PX = 12;
   const pixelRatio = Math.min(window.devicePixelRatio || 1, 2.5);
   canvas.width = WIDTH * pixelRatio;
   canvas.height = HEIGHT * pixelRatio;
@@ -27,8 +26,8 @@
   backgroundCanvas.width = WIDTH;
   backgroundCanvas.height = HEIGHT;
   const backgroundContext = backgroundCanvas.getContext('2d');
-  let cachedBackgroundKey = '';
-  painting.onload = () => { cachedBackgroundKey = ''; };
+  let backgroundNeedsRender = true;
+  painting.onload = () => { backgroundNeedsRender = true; };
   painting.src = 'https://api.nga.gov/iiif/391cb2aa-b6d1-4417-979c-9e29337ce027/full/full/0/default.jpg?attachment_filename=first_snow_at_veneux-nadon_1983.98.1.jpg';
   const paddle = { width: 112, height: 12, x: (WIDTH - 112) / 2, y: HEIGHT - 42, speed: 8 };
   const ball = { x: WIDTH / 2, y: HEIGHT - 65, radius: 8, vx: 4, vy: -4 };
@@ -64,7 +63,7 @@
         });
       }
     }
-    cachedBackgroundKey = '';
+    backgroundNeedsRender = true;
   }
 
   function paintLives() {
@@ -121,12 +120,7 @@
   }
 
   function drawBackground() {
-    const clearedBrickCount = bricks.reduce((cleared, brick) => cleared + (brick.active ? 0 : 1), 0);
-    const clearedRatio = bricks.length ? clearedBrickCount / bricks.length : 0;
-    const displayScale = canvas.getBoundingClientRect().width / WIDTH || 1;
-    const blur = (INITIAL_BLUR_PX / displayScale) * (1 - clearedRatio);
-    const backgroundKey = `${clearedBrickCount}:${blur.toFixed(2)}`;
-    if (backgroundKey !== cachedBackgroundKey) {
+    if (backgroundNeedsRender) {
       backgroundContext.clearRect(0, 0, WIDTH, HEIGHT);
       backgroundContext.fillStyle = '#142b49';
       backgroundContext.fillRect(0, 0, WIDTH, HEIGHT);
@@ -134,13 +128,11 @@
         const scale = Math.max(WIDTH / painting.naturalWidth, HEIGHT / painting.naturalHeight);
         const imageWidth = painting.naturalWidth * scale;
         const imageHeight = painting.naturalHeight * scale;
-        backgroundContext.filter = `blur(${blur.toFixed(2)}px)`;
         backgroundContext.drawImage(painting, (WIDTH - imageWidth) / 2, (HEIGHT - imageHeight) / 2, imageWidth, imageHeight);
-        backgroundContext.filter = 'none';
       }
       backgroundContext.fillStyle = 'rgba(20, 43, 73, .18)';
       backgroundContext.fillRect(0, 0, WIDTH, HEIGHT);
-      cachedBackgroundKey = backgroundKey;
+      backgroundNeedsRender = false;
     }
     context.drawImage(backgroundCanvas, 0, 0, WIDTH, HEIGHT);
   }
