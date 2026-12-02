@@ -224,6 +224,33 @@ h1 span { display: block; color: #718fa9; }
   .hero-bottom { letter-spacing: .1em; gap: 8px; }
   .bottom-rule { width: 24px; }
 }
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 950px) {
+  .site-header { min-height: 54px; height: auto; padding: 6px 4%; flex-wrap: nowrap; gap: 10px; }
+  .wordmark { flex: 0 0 auto; font-size: 10px; }
+  .wordmark-course, .wordmark-mark { display: none; }
+  .site-header nav { width: auto; flex: 1; justify-content: flex-end; gap: clamp(8px, 1.5vw, 14px); }
+  .nav-link { font-size: 11px; white-space: nowrap; }
+  .course-pill { padding: 6px 8px; font-size: 9px; }
+  .game-main, .breakout-section { min-height: auto; }
+  .breakout-section { padding: 12px 4% 20px; }
+  .breakout-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .breakout-heading h1 { margin-top: 9px; font-size: clamp(32px, 5vw, 46px); }
+  .breakout-heading .discover-link { margin: 0 0 3px; font-size: 9px; }
+  .scoreboard { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-bottom: 9px; }
+  .score-item, .lives-item { min-height: 44px; padding: 6px 10px; gap: 3px; }
+  .score-label { font-size: 8px; }
+  .score-item strong { font-size: 17px; }
+  .lives { min-height: 19px; }
+  .life-heart { width: 16px; height: 16px; }
+  .breakout-shell { width: min(100%, 92vh); margin-inline: auto; border-radius: 5px; }
+  .game-credit { width: min(100%, 92vh); margin: 6px auto 0; font-size: 8px; }
+  .game-controls { min-height: 38px; width: min(100%, 92vh); margin-inline: auto; gap: 8px; }
+  .desktop-hint { display: none; }
+  .mobile-hint, .touch-controls { display: flex; }
+  .mobile-hint { font-size: 8px; }
+  .move-button { width: 38px; height: 32px; font-size: 17px; }
+  .site-footer { min-height: 50px; padding: 12px 4%; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
