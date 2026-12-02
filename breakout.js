@@ -5,8 +5,6 @@
   const context = canvas.getContext('2d');
   const scoreNode = document.querySelector('#current-score');
   const bestNode = document.querySelector('#personal-best');
-  const overallNode = document.querySelector('#overall-best');
-  const overallNote = document.querySelector('#overall-note');
   const livesNode = document.querySelector('#lives');
   const overlay = document.querySelector('#game-overlay');
   const overlayKicker = document.querySelector('#overlay-kicker');
@@ -18,8 +16,6 @@
   const HEIGHT = canvas.height;
   const COLORS = ['#fcfbf7', '#f7f5ef', '#dce8ed', '#142b49'];
   const PERSONAL_KEY = 'caroline-breakout-personal-best';
-  // Set this to a shared score API that accepts GET { score } and POST { score }.
-  const OVERALL_SCORE_ENDPOINT = '';
   const paddle = { width: 112, height: 12, x: (WIDTH - 112) / 2, y: HEIGHT - 42, speed: 8 };
   const ball = { x: WIDTH / 2, y: HEIGHT - 65, radius: 8, vx: 4, vy: -4 };
   const keys = { left: false, right: false };
@@ -27,27 +23,11 @@
   let score = 0;
   let lives = 3;
   let personalBest = Number(localStorage.getItem(PERSONAL_KEY)) || 0;
-  let overallBest = null;
   let state = 'ready';
   let lastFrame = 0;
 
   bestNode.textContent = personalBest;
   paintLives();
-
-  function setOverallBest(value) {
-    if (!Number.isFinite(Number(value))) return;
-    overallBest = Number(value);
-    overallNode.textContent = overallBest;
-    overallNode.title = 'Highest score shared by players on this website.';
-    overallNote.hidden = true;
-  }
-
-  if (OVERALL_SCORE_ENDPOINT) {
-    fetch(OVERALL_SCORE_ENDPOINT)
-      .then((response) => response.ok ? response.json() : Promise.reject())
-      .then((result) => setOverallBest(result.score))
-      .catch(() => {});
-  }
 
   function makeBricks() {
     const columns = 10;
@@ -93,16 +73,6 @@
       personalBest = score;
       bestNode.textContent = personalBest;
       localStorage.setItem(PERSONAL_KEY, String(personalBest));
-    }
-    if (OVERALL_SCORE_ENDPOINT && (overallBest === null || score > overallBest)) {
-      setOverallBest(score);
-      fetch(OVERALL_SCORE_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ score }),
-      }).then((response) => response.ok ? response.json() : Promise.reject())
-        .then((result) => setOverallBest(result.score))
-        .catch(() => {});
     }
   }
 
