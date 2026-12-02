@@ -184,7 +184,7 @@
         for (const side of [-1, 1]) {
           const branchAngle = angle + side * flare;
           context.moveTo(branchX, branchY);
-          context.lineTo(branchX - Math.cos(branchAngle) * radius * length, branchY - Math.sin(branchAngle) * radius * length);
+          context.lineTo(branchX + Math.cos(branchAngle) * radius * length, branchY + Math.sin(branchAngle) * radius * length);
         }
       }
       context.stroke();
