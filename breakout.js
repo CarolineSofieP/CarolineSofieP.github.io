@@ -12,11 +12,21 @@
   const overlayCopy = document.querySelector('#overlay-copy');
   const playButton = document.querySelector('#play-button');
 
-  const WIDTH = canvas.width;
-  const HEIGHT = canvas.height;
-  const COLORS = ['#294969', '#3e607c', '#547c98', '#142b49'];
+  const WIDTH = 1000;
+  const HEIGHT = 625;
+  const pixelRatio = Math.min(window.devicePixelRatio || 1, 2.5);
+  canvas.width = WIDTH * pixelRatio;
+  canvas.height = HEIGHT * pixelRatio;
+  context.scale(pixelRatio, pixelRatio);
+  const COLORS = ['#294969', '#405c6c', '#465d57', '#665943'];
   const painting = new Image();
-  painting.src = 'https://api.nga.gov/iiif/a7858589-5528-4273-bb1a-638c6a3caca7/full/!800,800/0/default.jpg';
+  const backgroundCanvas = document.createElement('canvas');
+  backgroundCanvas.width = WIDTH;
+  backgroundCanvas.height = HEIGHT;
+  const backgroundContext = backgroundCanvas.getContext('2d');
+  let cachedClearedBrickCount = -1;
+  painting.onload = () => { cachedClearedBrickCount = -1; };
+  painting.src = 'https://api.nga.gov/iiif/391cb2aa-b6d1-4417-979c-9e29337ce027/full/full/0/default.jpg?attachment_filename=first_snow_at_veneux-nadon_1983.98.1.jpg';
   const PERSONAL_KEY = 'caroline-breakout-personal-best';
   const paddle = { width: 112, height: 12, x: (WIDTH - 112) / 2, y: HEIGHT - 42, speed: 8 };
   const ball = { x: WIDTH / 2, y: HEIGHT - 65, radius: 8, vx: 4, vy: -4 };
@@ -51,6 +61,7 @@
         });
       }
     }
+    cachedClearedBrickCount = -1;
   }
 
   function paintLives() {
@@ -108,17 +119,26 @@
   }
 
   function drawBackground() {
-    context.clearRect(0, 0, WIDTH, HEIGHT);
-    context.fillStyle = '#142b49';
-    context.fillRect(0, 0, WIDTH, HEIGHT);
-    if (painting.complete && painting.naturalWidth > 0) {
-      const scale = Math.max(WIDTH / painting.naturalWidth, HEIGHT / painting.naturalHeight);
-      const imageWidth = painting.naturalWidth * scale;
-      const imageHeight = painting.naturalHeight * scale;
-      context.drawImage(painting, (WIDTH - imageWidth) / 2, (HEIGHT - imageHeight) / 2, imageWidth, imageHeight);
+    const clearedBrickCount = bricks.reduce((cleared, brick) => cleared + (brick.active ? 0 : 1), 0);
+    if (clearedBrickCount !== cachedClearedBrickCount) {
+      backgroundContext.clearRect(0, 0, WIDTH, HEIGHT);
+      backgroundContext.fillStyle = '#142b49';
+      backgroundContext.fillRect(0, 0, WIDTH, HEIGHT);
+      if (painting.complete && painting.naturalWidth > 0) {
+        const scale = Math.max(WIDTH / painting.naturalWidth, HEIGHT / painting.naturalHeight);
+        const imageWidth = painting.naturalWidth * scale;
+        const imageHeight = painting.naturalHeight * scale;
+        const clearedRatio = bricks.length ? clearedBrickCount / bricks.length : 0;
+        const blur = 8 * (1 - clearedRatio);
+        backgroundContext.filter = `blur(${blur.toFixed(2)}px)`;
+        backgroundContext.drawImage(painting, (WIDTH - imageWidth) / 2, (HEIGHT - imageHeight) / 2, imageWidth, imageHeight);
+        backgroundContext.filter = 'none';
+      }
+      backgroundContext.fillStyle = 'rgba(20, 43, 73, .18)';
+      backgroundContext.fillRect(0, 0, WIDTH, HEIGHT);
+      cachedClearedBrickCount = clearedBrickCount;
     }
-    context.fillStyle = 'rgba(20, 43, 73, .22)';
-    context.fillRect(0, 0, WIDTH, HEIGHT);
+    context.drawImage(backgroundCanvas, 0, 0, WIDTH, HEIGHT);
   }
 
   function draw() {
@@ -126,11 +146,12 @@
     bricks.forEach((brick) => {
       if (!brick.active) return;
       context.fillStyle = brick.color;
-      context.shadowColor = 'rgba(220,232,237,.2)';
-      context.shadowBlur = 10;
       context.beginPath();
-      context.roundRect(brick.x, brick.y, brick.width, brick.height, 5);
+      context.roundRect(brick.x, brick.y, brick.width, brick.height, 2);
       context.fill();
+      context.strokeStyle = 'rgba(252,251,247,.78)';
+      context.lineWidth = 1.25;
+      context.stroke();
     });
     context.shadowBlur = 18;
     context.shadowColor = '#779bb7';
