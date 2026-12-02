@@ -178,7 +178,7 @@
       context.beginPath();
       context.moveTo(0, 0);
       context.lineTo(endX, endY);
-      for (const [anchor, length, flare] of [[.52, .28, .76], [.82, .15, .92]]) {
+      for (const [anchor, length, flare] of [[.4, .28, .76], [.82, .15, .92]]) {
         const branchX = Math.cos(angle) * radius * anchor;
         const branchY = Math.sin(angle) * radius * anchor;
         for (const side of [-1, 1]) {
